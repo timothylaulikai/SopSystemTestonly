@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>早班外場 - 江西傳藝新手指南</title>
+    <style>
+        /* --- 基礎風格 --- */
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #F5DEB3;
+            --text-color: #333333;
+            --white: #ffffff;
+            --bg-overlay: rgba(255, 255, 255, 0.95);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+            height: 100%;
+        }
+
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: url('restaurantbg.jpg'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .content-card {
+            background-color: var(--bg-overlay);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 600px; 
+            width: 100%;
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+            animation: fadeIn 0.5s;
+            max-height: 90vh;
+            overflow-y: auto; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        h2 { color: var(--primary-color); margin-bottom: 20px; flex-shrink: 0; }
+        h3 { color: var(--primary-color); font-size: 1.1rem; margin-top: 15px; margin-bottom: 10px; }
+        
+        /* 按鈕樣式 */
+        .btn-group-vertical { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+
+        .btn {
+            padding: 15px;
+            font-size: 1.1rem;
+            color: var(--white);
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn:hover { background-color: #a52a2a; transform: scale(1.02); }
+        .btn:disabled { background-color: #ccc; transform: none; cursor: not-allowed; }
+
+        .btn-sub { background-color: #D2691E; }
+        .btn-sub:hover { background-color: #A0522D; }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: auto;
+            display: inline-block;
+        }
+        .btn-outline:hover { background-color: var(--primary-color); color: var(--white); }
+
+        .hidden { display: none !important; }
+        .divider { height: 1px; background-color: #ccc; margin: 15px 0; width: 100%; }
+
+        /* --- SOP 內容樣式 --- */
+        .step-content { text-align: left; margin-bottom: 10px; }
+        
+        .step-item {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 15px;
+        }
+        .step-num { font-weight: bold; color: var(--primary-color); font-size: 1.3rem; margin-right: 5px; }
+
+        /* 圖片容器樣式 */
+        .img-placeholder {
+            width: 100%; height: 200px; background-color: #e0e0e0; border: 2px dashed #999;
+            display: flex; align-items: center; justify-content: center; color: #666; margin-top: 10px;
+            border-radius: 8px; overflow: hidden; position: relative;
+        }
+        .img-placeholder img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform 0.2s; }
+        .img-placeholder img:hover { opacity: 0.9; }
+        .img-placeholder::after {
+            content: "🔍 點擊看全圖"; position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.6);
+            color: white; font-size: 12px; padding: 2px 6px; border-radius: 4px; pointer-events: none; opacity: 0.8;
+        }
+        .img-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .grid-item { text-align: center; }
+        .grid-caption { font-size: 0.9rem; color: #666; margin-top: 5px; }
+
+        /* 提示與警示框 */
+        .important-note {
+            background-color: #fff8e1; border-left: 4px solid #ff9800; padding: 10px 15px;
+            font-size: 0.95rem; color: #555; text-align: left; margin-top: auto; border-radius: 0 5px 5px 0; margin-bottom: 15px;
+        }
+        .weather-alert { background-color: #ffebee; color: #c62828; padding: 10px; border-radius: 8px; margin-top: 15px; font-size: 0.9rem; border: 1px solid #ef9a9a; display: flex; align-items: center; }
+        .special-alert { background-color: #e3f2fd; color: #0d47a1; border: 1px solid #2196f3; padding: 10px; border-radius: 8px; margin-top: 15px; font-weight: bold; font-size: 1rem; }
+
+        /* --- 特殊版面：時間軸 (收班用) --- */
+        .timeline { position: relative; border-left: 3px solid #ccc; margin-left: 10px; padding-left: 25px; margin-top: 10px; }
+        .timeline-item { position: relative; margin-bottom: 25px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -31px; top: 5px; width: 15px; height: 15px;
+            background-color: var(--primary-color); border-radius: 50%;
+        }
+        .timeline-time { font-weight: bold; color: var(--primary-color); font-size: 1.1rem; display: block; margin-bottom: 5px; }
+        .timeline-desc { color: #333; font-size: 1.05rem; line-height: 1.5; }
+        
+        /* --- 特殊版面：表格 (通用) --- */
+        .custom-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 1rem; }
+        .custom-table th { background-color: var(--primary-color); color: white; padding: 12px; text-align: left; }
+        .custom-table td { border: 1px solid #ddd; padding: 12px; text-align: left; vertical-align: top; }
+        .custom-table tr:nth-child(even) { background-color: #f9f9f9; }
+        .custom-table tr:hover { background-color: #f1f1f1; }
+
+        /* --- 特殊版面：折疊式卡片 (其他須知用) --- */
+        .accordion-btn {
+            background-color: #f1f1f1; color: #444; cursor: pointer; padding: 15px; width: 100%; border: none;
+            text-align: left; outline: none; font-size: 1.1rem; transition: 0.4s; border-radius: 5px; margin-bottom: 5px;
+            font-weight: bold; display: flex; justify-content: space-between; align-items: center;
+        }
+        .accordion-btn:hover, .accordion-btn.active { background-color: #ddd; }
+        .accordion-btn:after { content: '\002B'; font-weight: bold; float: right; margin-left: 5px; } /* 加號 */
+        .accordion-btn.active:after { content: "\2212"; } /* 減號 */
+        .accordion-panel {
+            padding: 0 15px; background-color: white; max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out;
+            margin-bottom: 10px; border-left: 3px solid var(--primary-color);
+        }
+        .accordion-content { padding: 15px 0; font-size: 1rem; line-height: 1.6; color: #333; }
+        .highlight-box { background-color: #fff3e0; border-left: 4px solid #ff9800; padding: 10px; margin: 10px 0; }
+
+        /* --- POS 流程圖 & 任務表樣式 --- */
+        .flow-container { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+        .flow-step { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 15px; width: 100%; box-sizing: border-box; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .flow-title { font-weight: bold; color: var(--primary-color); margin-bottom: 5px; display: block; }
+        .flow-arrow { font-size: 2rem; color: #D2691E; margin: 5px 0; font-weight: bold; }
+        .schedule-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin-top: 10px; }
+        .schedule-card { background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 5px solid #ccc; }
+        .schedule-card.mon-wed-fri { border-left-color: #2196F3; } 
+        .schedule-card.tue-thu-sat-sun { border-left-color: #4CAF50; } 
+        .schedule-card.daily { border-left-color: #FF9800; } 
+        .schedule-header { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; display: block; }
+        .schedule-content { font-size: 1.2rem; color: #333; font-weight: bold; }
+
+        /* --- 底部導航按鈕區 --- */
+        .nav-pagination { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .nav-return-area { margin-top: 5px; }
+
+        /* --- 圖片燈箱 (Modal) 樣式 --- */
+        .image-modal {
+            display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden;
+            background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; animation: fadeIn 0.3s; cursor: zoom-out;
+        }
+        .modal-content { margin: auto; display: block; max-width: 95%; max-height: 95%; object-fit: contain; border-radius: 5px; box-shadow: 0 0 20px rgba(255,255,255,0.2); cursor: default; }
+        .close-modal { position: absolute; top: 20px; right: 30px; color: #f1f1f1; font-size: 40px; font-weight: bold; transition: 0.3s; cursor: pointer; z-index: 10000; }
+        .close-modal:hover { color: #bbb; text-decoration: none; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-container"></div>
+
+    <div class="main-container">
+        <div class="content-card">
+            
+            <div id="section-menu">
+                <h2 id="card-title">早班外場</h2>
+                <p id="card-desc">請選擇學習模式：</p>
+
+                <div id="menu-main" class="btn-group-vertical">
+                    <button class="btn" onclick="showProcessMenu()">📖 工作流程帶你走</button>
+                    <button class="btn" onclick="window.location.href='earlyshiftwaiterminigame.html'">🎮 新手闖關 (遊戲)</button>
+                </div>
+
+                <div id="menu-process" class="hidden">
+                    <div class="btn-group-vertical">
+                        <button class="btn btn-sub" onclick="startSOP('opening')">☀️ 早班開班</button>
+                        <button class="btn btn-sub" onclick="startSOP('sidedish')">🥒 夾小菜</button>
+                        <button class="btn btn-sub" onclick="startSOP('closing')">🌙 早班收班</button>
+                        <button class="btn btn-sub" onclick="startSOP('others')">⚠️ 其他須知</button>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-outline" onclick="backToMainMenu()">⬅️ 返回上頁</button>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+                <div>
+                    <a href="index.html?page=jobs" class="btn btn-outline" style="text-decoration: none; border-color: #666; color: #666;">回崗位一覽</a>
+                </div>
+            </div>
+
+            <div id="section-sop-opening" class="hidden" style="flex: 1; flex-direction: column;">
+                <h2>☀️ 早班開班 SOP 09:40 -10:30 </h2>
+                <div style="flex: 1;">
+                    
+                    <div id="sop-page-1">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">1.</span> 打卡。
+                            </div>
+                            <div class="step-item">
+                                <span class="step-num">2.</span> 麵箱（舊麵箱 x1、新麵箱 x2、舊白菜）。<br>
+                                <span style="color:red; font-weight:bold;">須注意麵箱號碼順序！</span>
+                                <div class="img-placeholder"><img src="earlysop/meebox.png" alt="麵箱"></div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-num">3.</span> 拿紫布 x2、白布 x1、舊布 x1，把所有抹布打溼擰乾。<br>
+                                <div class="img-grid">
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/purplewhiterag.png" alt="擦桌用"></div><div class="grid-caption">擦桌用布</div></div>
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/oldrag.png" alt="擦裝潢用"></div><div class="grid-caption">擦裝潢用布</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sop-page-2" class="hidden">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">4.</span> 舊布擦外面騎樓的木頭裝潢、欄杆。<br>
+                                把傘架拿到騎樓，三角錐放在盆栽旁邊，外面醬料臺放好，外帶填寫區擺好。
+                                <div class="img-grid">
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 100px;"><img src="earlysop/umbrellastand.png" alt="傘架"></div><div class="grid-caption">傘架位置</div></div>
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 100px;"><img src="earlysop/triangularcone.png" alt="三角錐"></div><div class="grid-caption">三角錐位置</div></div>
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 100px;"><img src="earlysop/saucebar.png" alt="醬料臺"></div><div class="grid-caption">外面醬料臺</div></div>
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 100px;"><img src="earlysop/takeoutorderarea.png" alt="外帶區"></div><div class="grid-caption">外帶填寫區</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sop-page-3" class="hidden">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">5.</span> 拿櫃檯旁邊紫布 x2 進內場打溼擰乾，一起把冰箱內的兩盤醬料搬出去（若力氣不夠可以分兩趟）。
+                                <div class="img-grid">
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/purplerag.png" alt="紫布"></div><div class="grid-caption">櫃檯旁紫布 x2</div></div>
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/twolayersauce.png" alt="醬料"></div><div class="grid-caption">兩盤醬料</div></div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-num">6.</span> 裡面的醬料依照名稱擺好（湯字朝前），外面的醬料不用依照順序擺，紫布 x2 可以先放櫃檯旁邊小桌。
+                                <div class="img-placeholder"><img src="earlysop/saucelocation.png" alt="擺設示意圖"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sop-page-4" class="hidden">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">7.</span> 擺小菜櫥窗 & 開 POS 機。<br>
+                                <ul style="padding-left: 20px; color: #555; font-size: 0.95rem;">
+                                    <li><strong>櫥窗：</strong>先放綠色塑膠底 -> 放竹片 -> 最下層 3 片，中間靠右放 2 片。</li>
+                                    <li>擺完開電源、電熱。</li>
+                                    <li>從冰箱拿出牛腱肚拼盤放進櫥窗。</li>
+                                </ul>
+                                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                                
+                                <h3 style="color: var(--primary-color); text-align: center;">🖥️ POS 機開啟流程</h3>
+                                <div class="flow-container">
+                                    <div class="flow-step">
+                                        <span class="flow-title">步驟 1：點擊「登入」</span>
+                                        <div class="img-placeholder" style="height: 100px;"><img src="earlysop/pos01.png" alt="步驟1"></div>
+                                    </div>
+                                    <div class="flow-arrow">↓</div>
+
+                                    <div class="flow-step">
+                                        <span class="flow-title">步驟 2：點右側綠色按鈕</span>
+                                        <div class="img-placeholder" style="height: 100px;"><img src="earlysop/pos02.png" alt="步驟2"></div>
+                                    </div>
+                                    <div class="flow-arrow">↓</div>
+
+                                    <div class="flow-step">
+                                        <span class="flow-title">步驟 3：點擊「一般功能」</span>
+                                        <div class="img-placeholder" style="height: 100px;"><img src="earlysop/pos03.png" alt="步驟3"></div>
+                                    </div>
+                                    <div class="flow-arrow">↓</div>
+
+                                    <div class="flow-step">
+                                        <span class="flow-title">步驟 4：點擊「客顯」</span>
+                                        <div class="img-placeholder" style="height: 100px;"><img src="earlysop/pos04.png" alt="步驟4"></div>
+                                    </div>
+                                    <div class="flow-arrow">↓</div>
+
+                                    <div class="flow-step">
+                                        <span class="flow-title">步驟 5：拖曳視窗 + 按 F11</span>
+                                        <p style="font-size:0.9rem; margin:5px 0;">把客顯視窗拉到小螢幕，再按鍵盤 F11 全螢幕</p>
+                                        <div class="img-placeholder" style="height: 100px;"><img src="earlysop/pos05.png" alt="步驟5"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sop-page-5" class="hidden">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span style="font-weight:bold; color:#555;">[補充] 小菜櫥窗擺完示意圖：</span>
+                                <div class="img-grid">
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/displaycase.png" alt="櫥窗"></div><div class="grid-caption">櫥窗整理後</div></div>
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/sidedishes.png" alt="冰箱"></div><div class="grid-caption">冰箱內位置</div></div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <span style="font-weight:bold; color:#555;">[補充] 櫃檯旁示意圖：</span>
+                                <div class="img-grid">
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/beforetidyup.png" alt="前"></div><div class="grid-caption">未整理前</div></div>
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/aftertidyup.png" alt="後"></div><div class="grid-caption">整理後</div></div>
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <span class="step-num">8.</span> 進去放完醬料托盤，拿掃把掃騎樓及社區旁邊盆栽落葉。
+                                <div class="img-grid">
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/rakingleaves01.png" alt="圖1"></div><div class="grid-caption">社區旁落葉01</div></div>
+                                    <div class="grid-item"><div class="img-placeholder" style="height: 120px;"><img src="earlysop/rakingleaves02.png" alt="圖2"></div><div class="grid-caption">社區旁落葉02</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sop-page-6" class="hidden">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">9.</span> 澆水與餵魚 (週期性工作)。
+                                <div class="schedule-grid">
+                                    <div class="schedule-card mon-wed-fri">
+                                        <span class="schedule-header" style="color: #1976D2;">星期 一 / 三 / 五</span>
+                                        <span class="schedule-content">💧 灌水</span>
+                                    </div>
+                                    <div class="schedule-card tue-thu-sat-sun">
+                                        <span class="schedule-header" style="color: #388E3C;">星期 二 / 四 / 六 / 日</span>
+                                        <span class="schedule-content">🌻 澆花</span>
+                                    </div>
+                                    <div class="schedule-card daily">
+                                        <span class="schedule-header" style="color: #F57C00;">每 天</span>
+                                        <span class="schedule-content">🐟 魚池加水、餵魚飼料</span>
+                                        <div class="img-placeholder" style="height: 100px; margin-top:10px;"><img src="earlysop/fishfeed.png" alt="飼料"></div>
+                                    </div>
+                                </div>
+                                <div class="weather-alert">
+                                    ⚠️ <strong>注意：</strong>若前一天遇到下雨、颱風天，<br>一定要詢問店長、副店是否需要澆花灌水。
+                                </div>
+                            </div>
+
+                            <div class="step-item">
+                                <span class="step-num">10.</span> 用白布擦桌。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sop-page-7" class="hidden">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">11.</span> 進內場做皮蛋豆腐。<br>
+                                <ul style="padding-left: 20px; color: #555; margin-top: 5px;">
+                                    <li><strong>內用：</strong>12 盤。</li>
+                                    <li><strong>外帶：</strong>平時補到 12 盒。<br><span style="color: #2196F3; font-weight: bold;">(冬天補到 8 盒即可)</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="step-item">
+                                <span class="step-num">12.</span> 10：30 開燈、冷氣、翻牌。<br>
+                                <span style="font-size: 0.9rem; color: #666;">(冷氣開最上面和中間)</span>
+                                
+                                <div class="img-grid" style="grid-template-columns: 1fr 1fr;">
+                                    <div class="grid-item">
+                                        <div class="img-placeholder" style="height: 100px;"><img src="earlysop/lamp.png" alt="設備"></div>
+                                        <div class="grid-caption">設備開關</div>
+                                    </div>
+                                    <div class="grid-item">
+                                        <div class="img-placeholder" style="height: 100px;"><img src="earlysop/ac.png" alt="冷氣"></div>
+                                        <div class="grid-caption">冷氣(上/中)</div>
+                                    </div>
+                                </div>
+                                <div class="img-placeholder" style="height: 100px; margin-top: 10px;">
+                                    <img src="earlysop/signage.png" alt="翻牌">
+                                </div>
+                                <div style="text-align: center; font-size: 0.9rem; color: #666; margin-top: 5px;">翻牌示意圖</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="important-note">* 一開始不熟悉可以先照寶典的順序，若你覺得有更順的步驟即可按照自己的方法。</div>
+                <div>
+                    <div class="nav-pagination">
+                        <button id="btn-prev-page" class="btn btn-outline" onclick="prevPage()">⬅️ 上一頁</button>
+                        <button id="btn-next-page" class="btn btn-outline" onclick="nextPage()">下一頁 ➡️</button>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="nav-return-area"><button class="btn btn-sub" onclick="exitSOP()">⬅️ 返回工作項目選單</button></div>
+                </div>
+            </div>
+
+            <div id="section-sop-sidedish" class="hidden" style="flex: 1; flex-direction: column;">
+                <h2>🥒 學習夾小菜 10:20 -11:00</h2>
+                <div style="flex: 1;">
+                    
+                    <div id="sidedish-page-1">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">1.</span> 涼拌鴨掌。<br>
+                                <span style="font-weight: bold; color: #555;">規格：</span>一盤 9 兩。<br>
+                                <span style="font-weight: bold; color: #555;">數量：</span>內用共 12 盤，夾 3 盤放盒子上備用。
+                                <div class="img-placeholder"><img src="earlysop/duckweb.png" alt="涼拌鴨掌"></div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-num">2.</span> 涼拌海帶芽。<br>
+                                <span style="font-weight: bold; color: #555;">規格：</span>一盤 8.5 兩。<br>
+                                <span style="font-weight: bold; color: #555;">數量：</span>內用共 6 盤，夾 2 盤放盒子上備用。
+                                <div class="img-placeholder"><img src="earlysop/seaweed.png" alt="涼拌海帶芽"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sidedish-page-2" class="hidden">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">3.</span> 韓式泡菜。<br>
+                                <span style="font-weight: bold; color: #555;">規格：</span>一盤 6.5 兩。<br>
+                                <span style="font-weight: bold; color: #555;">數量：</span>內用共 5 盤。<br>
+                                <span style="color: #D2691E;">⚠️ 放展示前須用紙巾將外圍擦乾淨。</span>
+                                <div class="img-placeholder"><img src="earlysop/kimchi.png" alt="韓式泡菜"></div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-num">4.</span> 炒小丁香。<br>
+                                <span style="font-weight: bold; color: #555;">規格：</span>一盤 10 兩 (展示用)。
+                                <div class="img-placeholder"><img src="earlysop/anchovy.png" alt="炒小丁香"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sidedish-page-3" class="hidden">
+                        <div class="step-content">
+                            <div class="step-item">
+                                <span class="step-num">5.</span> 小菜擺盤：皮蛋豆腐。<br>
+                                <span style="color: #555;">(豆腐朝外，皮蛋朝內)</span>
+                                <div class="img-grid">
+                                    <div class="grid-item">
+                                        <div class="img-placeholder" style="height: 120px;"><img src="earlysop/tofu_bottom.png" alt="下層"></div>
+                                        <div class="grid-caption">下層擺法</div>
+                                    </div>
+                                    <div class="grid-item">
+                                        <div class="img-placeholder" style="height: 120px;"><img src="earlysop/tofu_top.png" alt="上層"></div>
+                                        <div class="grid-caption">上層擺法</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <span class="step-num">6.</span> 牛腱肚拼盤。
+                                <div class="img-placeholder"><img src="earlysop/beefplatter.png" alt="牛腱肚拼盤"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="important-note">* 一開始不熟悉可以先照寶典的順序，若你覺得有更順的步驟即可按照自己的方法。</div>
+                <div>
+                    <div class="nav-pagination">
+                        <button id="btn-prev-sidedish" class="btn btn-outline" onclick="prevSidedishPage()">⬅️ 上一頁</button>
+                        <button id="btn-next-sidedish" class="btn btn-outline" onclick="nextSidedishPage()">下一頁 ➡️</button>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="nav-return-area"><button class="btn btn-sub" onclick="exitSOP()">⬅️ 返回工作項目選單</button></div>
+                </div>
+            </div>
+
+            <div id="section-sop-closing" class="hidden" style="flex: 1; flex-direction: column;">
+                <h2>🌙 早班收班 SOP 12:30 之後</h2>
+                <div style="flex: 1;">
+                    
+                    <div id="closing-page-1">
+                        <div class="step-content">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <span class="timeline-time">12：30 之前</span>
+                                    <div class="timeline-desc">🧹 <strong>額外打掃</strong> (請參閱下一頁表格)</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="timeline-time">12：40</span>
+                                    <div class="timeline-desc">🚽 <strong>洗廁所</strong><br><span style="font-size:0.9rem; color:#666;">(詳細清潔內容請請教櫃檯人員)</span></div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="timeline-time">13：00</span>
+                                    <div class="timeline-desc">🍱 <strong>用膳</strong></div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="timeline-time">13：20</span>
+                                    <div class="timeline-desc">🥤 <strong>補飲料</strong><br>紅茶、冬瓜茶、汽水</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <span class="timeline-time">13：30 之後</span>
+                                    <div class="timeline-desc">
+                                        🪟 <strong>擦玻璃：</strong>電動門、廁所玻璃、A1~3、A4<br>
+                                        🥢 <strong>補備品：</strong>衛生筷、杯子、粉色碟子、衛生湯匙<br>
+                                        🍴 <strong>補餐具</strong><br>
+                                        😼 <strong>擦小貓</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="special-alert">
+                                ⚠️ 特別注意！！<br>
+                                2 點前能做多少就盡量做。<br>
+                                打卡後，務必和櫃檯交接哪些收班工作尚未完成。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="closing-page-2" class="hidden">
+                        <div class="step-content">
+                            <h3 style="color: #555; border-bottom: none;">🧹 每日額外打掃表</h3>
+                            <p style="font-size: 0.95rem; color: #666; margin-bottom: 10px;">(櫃台後方也有張貼，忘記可以查看)</p>
+                            
+                            <table class="custom-table">
+                                <tr>
+                                    <th width="30%">星期</th>
+                                    <th>打掃項目</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>星期一</strong></td>
+                                    <td>🌿 拔雜草、刷魚池</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>星期二</strong></td>
+                                    <td>🧹 刷洗騎樓</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>星期三</strong></td>
+                                    <td>🍽️ 清洗烘碗機、醬料臺<br>🧼 刷外面醬料臺</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>星期四</strong></td>
+                                    <td>🏮 擦燈籠、小菜櫥窗</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>星期五</strong></td>
+                                    <td>🪵 擦木頭裝潢</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>星期六</strong></td>
+                                    <td>🌬️ 擦廁所抽風機</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="important-note">* 一開始不熟悉可以先照寶典的順序，若你覺得有更順的步驟即可按照自己的方法。</div>
+                <div>
+                    <div class="nav-pagination">
+                        <button id="btn-prev-closing" class="btn btn-outline" onclick="prevClosingPage()">⬅️ 上一頁</button>
+                        <button id="btn-next-closing" class="btn btn-outline" onclick="nextClosingPage()">下一頁 ➡️</button>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="nav-return-area"><button class="btn btn-sub" onclick="exitSOP()">⬅️ 返回工作項目選單</button></div>
+                </div>
+            </div>
+
+            <div id="section-sop-others" class="hidden" style="flex: 1; flex-direction: column;">
+                <h2>⚠️ 外場生存秘籍</h2>
+                
+                <div style="flex: 1;">
+                    
+                    <div id="others-page-1">
+                        <div class="step-content">
+                            <p style="font-weight: bold; color: var(--primary-color);">外場三大工作：迎賓｜帶位｜接電話</p>
+                            
+                            <button class="accordion-btn">👋 一、迎賓</button>
+                            <div class="accordion-panel">
+                                <div class="accordion-content">
+                                    <strong>客人進店第一句一定要問：</strong><br>
+                                    「你好，請問內用還是外帶？」<br><br>
+                                    <ul>
+                                        <li><strong>內用：</strong>「請問內用幾位？」</li>
+                                        <li><strong>外帶：</strong>「是現場外帶，還是電話點餐？」</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <button class="accordion-btn">🪑 二、帶位</button>
+                            <div class="accordion-panel">
+                                <div class="accordion-content">
+                                    <strong>1️⃣ 依人數帶位：</strong><br>
+                                    • 4 位以下：方桌或 A3／A6<br>
+                                    • 4 位以上：圓桌（B1～B3）<br><br>
+                                    <strong>2️⃣ 帶位流程：</strong><br>
+                                    1. 拿號碼牌到騎樓叫號<br>
+                                    2. 確認客人在現場後，寫上桌號<br>
+                                    3. 說明：「這邊入座 XX 桌，單子畫好可以先到櫃台結帳」
+                                </div>
+                            </div>
+
+                            <button class="accordion-btn">⏳ 三、候位與訂位說明</button>
+                            <div class="accordion-panel">
+                                <div class="accordion-content">
+                                    <div class="highlight-box">
+                                        📌 <strong>重點提醒：</strong>現場客滿時，一律「不接受訂位，只能代抽號碼牌」。
+                                    </div>
+                                    <strong>1️⃣ 現場客滿：</strong><br>
+                                    發號碼牌候位，寫上內用人數。<br>
+                                    說明：「這是 X 號，請在外面等叫號，再進來結帳」。<br><br>
+                                    <strong>2️⃣ 電話詢問訂位 (客滿時)：</strong><br>
+                                    • 說明無法訂位，只能代抽號碼牌。<br>
+                                    • 留下：人數 / 貴姓 / 電話後三碼。<br>
+                                    • 告知代抽號碼與取牌方式。
+                                </div>
+                            </div>
+
+                            <button class="accordion-btn">📞 四、接電話 SOP</button>
+                            <div class="accordion-panel">
+                                <div class="accordion-content">
+                                    <strong>⭕ 第一句話：</strong><br>
+                                    「江西傳藝藍田店你好，請問需要什麼？」<br><br>
+                                    <strong>🍱 外帶點餐：</strong><br>
+                                    1. 點完重複確認餐點。<br>
+                                    2. 告知時間 (現場少: 10-15分 / 現場多: 先問櫃檯)。<br><br>
+                                    <strong>📝 電話訂位：</strong><br>
+                                    1. 確認：時間 / 人數 / 貴姓 / 電話。<br>
+                                    2. 告知：「座位保留 10 分鐘，到現場請和櫃檯說是訂位」。<br><br>
+                                    <div class="highlight-box">
+                                        <strong>⚠️ 重要提醒：</strong><br>
+                                        • 湯麵分開：客人主動要求才備註。<br>
+                                        • 指定取餐時間：菜單上寫「提前 10 分鐘」的時間，並告知櫃檯「時間已扣」。
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div id="others-page-2" class="hidden">
+                        <div class="step-content">
+                            <h3 style="color: #555; border-bottom: none;">🥣 醬料調配比例表</h3>
+                            
+                            <table class="custom-table">
+                                <tr>
+                                    <th width="35%">醬料名稱</th>
+                                    <th>配方 / 補量</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>調和油</strong></td>
+                                    <td>倒到湯匙黑線處 + 圓辣椒 + 擠一圈香油。</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>自製辣椒</strong></td>
+                                    <td>1 湯匙沙拉油 + 辣椒籽(量杯200) + 醬油湯(量杯200)。</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>辣油</strong></td>
+                                    <td>補滿。</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>超級毒辣</strong></td>
+                                    <td>補一半。</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>其他</strong><br><span style="font-size:0.8rem">(辣椒醬/豆瓣醬/醬油膏/烏醋/白醋/醬油)</span></td>
+                                    <td>通通補滿。</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="important-note">
+                    * 一開始不熟悉可以先照寶典的順序，若你覺得有更順的步驟即可按照自己的方法。
+                </div>
+
+                <div>
+                    <div class="nav-pagination">
+                        <button id="btn-prev-others" class="btn btn-outline" onclick="prevOthersPage()">⬅️ 上一頁</button>
+                        <button id="btn-next-others" class="btn btn-outline" onclick="nextOthersPage()" style="background-color: var(--primary-color); color: white;">下一頁 ➡️</button>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="nav-return-area">
+                        <button class="btn btn-sub" onclick="exitSOP()">⬅️ 返回工作項目選單</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="imageViewer" class="image-modal" onclick="closeImageModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="fullImage">
+    </div>
+
+    <script>
+        // ... (選單控制函式 showProcessMenu, backToMainMenu 保持不變) ...
+        function showProcessMenu() {
+            document.getElementById('menu-main').classList.add('hidden');
+            document.getElementById('menu-process').classList.remove('hidden');
+            document.getElementById('card-title').innerText = "工作流程選單";
+            document.getElementById('card-desc').innerText = "請選擇具體的工作項目：";
+        }
+        function backToMainMenu() {
+            document.getElementById('menu-process').classList.add('hidden');
+            document.getElementById('menu-main').classList.remove('hidden');
+            document.getElementById('card-title').innerText = "早班外場";
+            document.getElementById('card-desc').innerText = "請選擇學習模式：";
+        }
+
+        let currentOpeningPage = 1; const totalOpeningPages = 7; 
+        let currentSidedishPage = 1; const totalSidedishPages = 3; 
+        let currentClosingPage = 1; const totalClosingPages = 2; 
+        let currentOthersPage = 1; const totalOthersPages = 2; 
+
+        function startSOP(type) {
+            document.getElementById('section-menu').classList.add('hidden');
+            if(type === 'opening') {
+                document.getElementById('section-sop-opening').classList.remove('hidden');
+                document.getElementById('section-sop-opening').style.display = 'flex';
+                showPage(1);
+            } else if (type === 'sidedish') {
+                document.getElementById('section-sop-sidedish').classList.remove('hidden');
+                document.getElementById('section-sop-sidedish').style.display = 'flex';
+                showSidedishPage(1);
+            } else if (type === 'closing') {
+                document.getElementById('section-sop-closing').classList.remove('hidden');
+                document.getElementById('section-sop-closing').style.display = 'flex';
+                showClosingPage(1);
+            } else if (type === 'others') {
+                document.getElementById('section-sop-others').classList.remove('hidden');
+                document.getElementById('section-sop-others').style.display = 'flex';
+                showOthersPage(1);
+            }
+        }
+
+        function exitSOP() {
+            document.getElementById('section-sop-opening').classList.add('hidden');
+            document.getElementById('section-sop-opening').style.display = 'none';
+            document.getElementById('section-sop-sidedish').classList.add('hidden');
+            document.getElementById('section-sop-sidedish').style.display = 'none';
+            document.getElementById('section-sop-closing').classList.add('hidden');
+            document.getElementById('section-sop-closing').style.display = 'none';
+            document.getElementById('section-sop-others').classList.add('hidden');
+            document.getElementById('section-sop-others').style.display = 'none';
+            document.getElementById('section-menu').classList.remove('hidden');
+            showProcessMenu(); 
+        }
+
+        // --- 修正處：確保按鈕文字顏色在背景變色時為白色 ---
+        
+        function showPage(pageNum) {
+            currentOpeningPage = pageNum;
+            for (let i = 1; i <= totalOpeningPages; i++) { const page = document.getElementById(`sop-page-${i}`); if(page) page.classList.add('hidden'); }
+            const targetPage = document.getElementById(`sop-page-${pageNum}`); if(targetPage) targetPage.classList.remove('hidden');
+            const prevBtn = document.getElementById('btn-prev-page');
+            const nextBtn = document.getElementById('btn-next-page');
+            if (pageNum === 1) { prevBtn.disabled = true; prevBtn.style.opacity = "0.5"; } else { prevBtn.disabled = false; prevBtn.style.opacity = "1"; }
+            
+            // 修正：強制設定文字顏色
+            if (pageNum === totalOpeningPages) { 
+                nextBtn.innerText = "本章節結束"; nextBtn.disabled = true; nextBtn.style.backgroundColor = "#ccc"; nextBtn.style.color = "#fff";
+            } else { 
+                nextBtn.innerText = "下一頁 ➡️"; nextBtn.disabled = false; nextBtn.style.backgroundColor = "var(--primary-color)"; nextBtn.style.color = "#fff";
+            }
+            document.querySelector('.content-card').scrollTop = 0;
+        }
+        function nextPage() { if (currentOpeningPage < totalOpeningPages) showPage(currentOpeningPage + 1); }
+        function prevPage() { if (currentOpeningPage > 1) showPage(currentOpeningPage - 1); }
+
+        function showSidedishPage(pageNum) {
+            currentSidedishPage = pageNum;
+            for (let i = 1; i <= totalSidedishPages; i++) { const page = document.getElementById(`sidedish-page-${i}`); if(page) page.classList.add('hidden'); }
+            const targetPage = document.getElementById(`sidedish-page-${pageNum}`); if(targetPage) targetPage.classList.remove('hidden');
+            const prevBtn = document.getElementById('btn-prev-sidedish');
+            const nextBtn = document.getElementById('btn-next-sidedish');
+            if (pageNum === 1) { prevBtn.disabled = true; prevBtn.style.opacity = "0.5"; } else { prevBtn.disabled = false; prevBtn.style.opacity = "1"; }
+            
+            // 修正
+            if (pageNum === totalSidedishPages) { 
+                nextBtn.innerText = "本章節結束"; nextBtn.disabled = true; nextBtn.style.backgroundColor = "#ccc"; nextBtn.style.color = "#fff";
+            } else { 
+                nextBtn.innerText = "下一頁 ➡️"; nextBtn.disabled = false; nextBtn.style.backgroundColor = "var(--primary-color)"; nextBtn.style.color = "#fff";
+            }
+            document.querySelector('.content-card').scrollTop = 0;
+        }
+        function nextSidedishPage() { if (currentSidedishPage < totalSidedishPages) showSidedishPage(currentSidedishPage + 1); }
+        function prevSidedishPage() { if (currentSidedishPage > 1) showSidedishPage(currentSidedishPage - 1); }
+
+        function showClosingPage(pageNum) {
+            currentClosingPage = pageNum;
+            for (let i = 1; i <= totalClosingPages; i++) { const page = document.getElementById(`closing-page-${i}`); if(page) page.classList.add('hidden'); }
+            const targetPage = document.getElementById(`closing-page-${pageNum}`); if(targetPage) targetPage.classList.remove('hidden');
+            const prevBtn = document.getElementById('btn-prev-closing');
+            const nextBtn = document.getElementById('btn-next-closing');
+            if (pageNum === 1) { prevBtn.disabled = true; prevBtn.style.opacity = "0.5"; } else { prevBtn.disabled = false; prevBtn.style.opacity = "1"; }
+            
+            // 修正
+            if (pageNum === totalClosingPages) { 
+                nextBtn.innerText = "本章節結束"; nextBtn.disabled = true; nextBtn.style.backgroundColor = "#ccc"; nextBtn.style.color = "#fff";
+            } else { 
+                nextBtn.innerText = "下一頁 ➡️"; nextBtn.disabled = false; nextBtn.style.backgroundColor = "var(--primary-color)"; nextBtn.style.color = "#fff";
+            }
+            document.querySelector('.content-card').scrollTop = 0;
+        }
+        function nextClosingPage() { if (currentClosingPage < totalClosingPages) showClosingPage(currentClosingPage + 1); }
+        function prevClosingPage() { if (currentClosingPage > 1) showClosingPage(currentClosingPage - 1); }
+
+        function showOthersPage(pageNum) {
+            currentOthersPage = pageNum;
+            for (let i = 1; i <= totalOthersPages; i++) { const page = document.getElementById(`others-page-${i}`); if(page) page.classList.add('hidden'); }
+            const targetPage = document.getElementById(`others-page-${pageNum}`); if(targetPage) targetPage.classList.remove('hidden');
+            const prevBtn = document.getElementById('btn-prev-others');
+            const nextBtn = document.getElementById('btn-next-others');
+            if (pageNum === 1) { prevBtn.disabled = true; prevBtn.style.opacity = "0.5"; } else { prevBtn.disabled = false; prevBtn.style.opacity = "1"; }
+            
+            // 修正
+            if (pageNum === totalOthersPages) { 
+                nextBtn.innerText = "本章節結束"; nextBtn.disabled = true; nextBtn.style.backgroundColor = "#ccc"; nextBtn.style.color = "#fff";
+            } else { 
+                nextBtn.innerText = "下一頁 ➡️"; nextBtn.disabled = false; nextBtn.style.backgroundColor = "var(--primary-color)"; nextBtn.style.color = "#fff";
+            }
+            document.querySelector('.content-card').scrollTop = 0;
+        }
+        function nextOthersPage() { if (currentOthersPage < totalOthersPages) showOthersPage(currentOthersPage + 1); }
+        function prevOthersPage() { if (currentOthersPage > 1) showOthersPage(currentOthersPage - 1); }
+
+        function openImageModal(src) { const modal = document.getElementById("imageViewer"); const modalImg = document.getElementById("fullImage"); modal.style.display = "flex"; modalImg.src = src; }
+        function closeImageModal() { document.getElementById("imageViewer").style.display = "none"; }
+        
+        var acc = document.getElementsByClassName("accordion-btn");
+        for (var i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) { panel.style.maxHeight = null; } else { panel.style.maxHeight = panel.scrollHeight + "px"; } 
+            });
+        }
+        document.addEventListener('DOMContentLoaded', function() { const images = document.querySelectorAll('.img-placeholder img'); images.forEach(img => { img.onclick = function(e) { e.stopPropagation(); openImageModal(this.src); } }); });
+
+    </script>
+
+</body>
+</html>
